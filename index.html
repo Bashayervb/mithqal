@@ -38,7 +38,10 @@
                 <div class="section-head">
 
                     <div>
-                        <span class="section-label">أسعار السوق المرجعية</span>
+                        <span class="section-label">
+                            أسعار السوق المرجعية
+                        </span>
+
                         <h2>بكم الذهب اليوم؟</h2>
                     </div>
 
@@ -89,7 +92,10 @@
                 <div class="section-head">
 
                     <div>
-                        <span class="section-label">حاسبة مِثقال</span>
+                        <span class="section-label">
+                            حاسبة مِثقال
+                        </span>
+
                         <h2>بكم قال لك البائع؟</h2>
                     </div>
 
@@ -119,7 +125,7 @@
                     <div class="field-group">
 
                         <label for="weight">
-                            كم وزن القطعة بالجرام؟
+                            كم وزن الذهب بالجرام؟
                         </label>
 
                         <input
@@ -199,9 +205,15 @@
                 <div class="results-top">
 
                     <div>
-                        <span class="section-label">حسبناها لك</span>
+                        <span class="section-label">
+                            حسبناها لك
+                        </span>
+
                         <h2>هذي تفاصيل سعر القطعة</h2>
-                        <p id="pieceDetails" class="section-note"></p>
+
+                        <p id="pieceDetails"
+                           class="section-note">
+                        </p>
                     </div>
 
                     <div class="result-total-box">
@@ -249,12 +261,14 @@
 
                 </div>
 
+                <!-- تفاصيل المبالغ -->
+
                 <div class="results-grid">
 
                     <div class="result-item">
 
                         <div class="result-item-label">
-                            قيمة الذهب نفسه
+                            قيمة الذهب حسب سعر السوق
                         </div>
 
                         <div class="result-item-value"
@@ -265,7 +279,7 @@
                     <div class="result-item">
 
                         <div class="result-item-label">
-                            المصنعية وربح المحل (تقريبًا)
+                            المصنعية وربح المحل (تقديريًا)
                         </div>
 
                         <div class="result-item-value"
@@ -276,7 +290,7 @@
                     <div class="result-item">
 
                         <div class="result-item-label">
-                            الضريبة
+                            ضريبة القيمة المضافة (15%)
                         </div>
 
                         <div class="result-item-value"
@@ -287,7 +301,7 @@
                     <div class="result-item highlight-item">
 
                         <div class="result-item-label">
-                            كم تدفع زيادة على كل جرام؟
+                            المصنعية وربح المحل لكل جرام بدون الضريبة
                         </div>
 
                         <div class="result-item-value"
@@ -297,121 +311,13 @@
 
                 </div>
 
-                <!-- تقييم العرض -->
-
-                <div id="offerEvaluation"
-                     class="offer-evaluation">
-
-                    <span class="section-label">مؤشر مِثقال</span>
-
-                    <h3>طيب، كيف السعر؟</h3>
-
-                    <span id="evaluationStatus"></span>
-
-                    <p id="evaluationMessage"></p>
-
-                    <div class="evaluation-track">
-                        <div id="evaluationMarker"></div>
-                    </div>
-
-                    <div class="evaluation-labels">
-                        <span>0</span>
-                        <span>15</span>
-                        <span>20</span>
-                        <span>40</span>
-                        <span>80+</span>
-                    </div>
-
-                    <div class="evaluation-caption">
-                        الزيادة على سعر كل جرام بالريال، قبل الضريبة
-                    </div>
-
-                    <div class="reference-note">
-                        النطاق اللي نقارن عليه مبدئيًا:
-                        من 15 إلى 20 ريال للجرام.
-                    </div>
-
-                </div>
-
-                <!-- حاسبة التفاوض -->
-
-                <div id="negotiationBox"
-                     class="negotiation-box">
-
-                    <span class="section-label">قبل تدفع</span>
-
-                    <h3>خلّنا نحسب كم ممكن توفّر</h3>
-
-                    <p>
-                        جرّب تغيّر التكلفة الإضافية للجرام،
-                        وشوف كم بيطلع عليك السعر لو اتفقت مع البائع عليها.
-                    </p>
-
-                    <div class="slider-header">
-
-                        <label for="targetCost">
-                            كم ودّك تدفع زيادة على الجرام؟
-                        </label>
-
-                        <strong id="targetCostLabel">
-                            20 ر.س
-                        </strong>
-
-                    </div>
-
-                    <input
-                        type="range"
-                        id="targetCost"
-                        min="0"
-                        max="100"
-                        step="1"
-                        value="20"
-                    >
-
-                    <div class="slider-labels">
-
-                        <span>0 ريال</span>
-
-                        <span id="sliderMaxLabel">
-                            100 ريال
-                        </span>
-
-                    </div>
-
-                    <div class="negotiation-grid">
-
-                        <div>
-
-                            <span>كم بيطلع عليك مع الضريبة؟</span>
-
-                            <strong id="suggestedPrice"></strong>
-
-                        </div>
-
-                        <div>
-
-                            <span id="savingLabel">كم ممكن توفّر؟</span>
-
-                            <strong id="potentialSaving"></strong>
-
-                        </div>
-
-                    </div>
-
-                    <small>
-                        هذي حسبة تساعدك وقت التفاوض،
-                        والسعر النهائي يعتمد على اتفاقك مع البائع.
-                    </small>
-
-                </div>
-
                 <div class="results-footnote">
 
-                    حسبة مِثقال تقريبية، والنطاق اللي نقارن عليه
-                    مو تسعيرة رسمية للسوق.
-                    المصنعية تختلف من قطعة لقطعة ومن محل لمحل،
-                    والحسبة مخصصة للمشغولات الذهبية الخاضعة للضريبة
-                    واللي ما فيها أحجار.
+                    حسبة مِثقال تقديرية وتعتمد على سعر الذهب وقت الحساب.
+                    المبلغ المتبقي بعد خصم قيمة الذهب والضريبة
+                    قد يشمل المصنعية وربح المحل وتكاليف أخرى.
+                    الحاسبة مخصصة للمشغولات الذهبية الخاضعة للضريبة
+                    واللي ما فيها أحجار، وما تشمل السبائك الاستثمارية.
 
                 </div>
 

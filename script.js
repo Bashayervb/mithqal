@@ -3,20 +3,14 @@
 
 let goldPrice24 = null;
 let currentCalculation = null;
+let isFetching = false;
 
 const taxRate = 0.15;
 
-// النطاق المرجعي المبدئي
-
-const referenceMin = 15;
-const referenceMax = 20;
-const highThreshold = 40;
-
 const form = document.getElementById('goldForm');
 const button = form.querySelector('button');
-
-const targetSlider = document.getElementById('targetCost');
 const formError = document.getElementById('formError');
+const results = document.getElementById('results');
 
 // حساب سعر الجرام حسب العيار
 
@@ -59,12 +53,12 @@ function clearError() {
 
 async function fetchGoldPrices() {
 
+    if (isFetching) {
+        return;
+    }
+
+    isFetching = true;
     button.disabled = true;
-
-    goldPrice24 = null;
-    currentCalculation = null;
-
-    document.getElementById('results').hidden = true;
 
     document.getElementById('lastUpdate').textContent =
         'لحظات، نحدّث لك أسعار الذهب...';
@@ -76,10 +70,14 @@ async function fetchGoldPrices() {
         });
 
         if (!response.ok) {
+
             throw new Error('تعذر جلب الأسعار');
+
         }
 
         const data = await response.json();
+
+        // التحقق من صحة البيانات
 
         if (
             !Number.isFinite(Number(data.gram)) ||
@@ -103,11 +101,13 @@ async function fetchGoldPrices() {
 
         });
 
+        // عرض وقت تحديث الأسعار
+
         const updatedDate = new Date(data.updatedAt);
 
         const updated = Number.isNaN(updatedDate.getTime())
 
-            ? 'وقت التحديث غير متاح'
+            ? 'غير متاح'
 
             : updatedDate.toLocaleString('ar-SA', {
                 calendar: 'gregory',
@@ -120,9 +120,28 @@ async function fetchGoldPrices() {
 
         button.disabled = false;
 
+        // إخفاء الحسبة القديمة إذا تغيرت الأسعار
+
+        if (
+            currentCalculation &&
+            currentCalculation.goldPrice24 !== goldPrice24
+        ) {
+
+            results.hidden = true;
+            currentCalculation = null;
+
+            showError(
+                'تحدّث سعر الذهب، اضغط احسب لي عشان تشوف الحسبة الجديدة.'
+            );
+
+        }
+
     } catch (error) {
 
         goldPrice24 = null;
+        currentCalculation = null;
+
+        results.hidden = true;
 
         [24, 22, 21, 18].forEach(function(karat) {
 
@@ -134,90 +153,19 @@ async function fetchGoldPrices() {
         document.getElementById('lastUpdate').textContent =
             'ما قدرنا نحدّث أسعار الذهب، جرّب تحدّث الصفحة.';
 
+        button.disabled = true;
+
         console.error(error);
 
+    } finally {
+
+        isFetching = false;
+
     }
 
 }
 
-// تقييم عرض البائع
-
-function evaluateOffer(costPerGram) {
-
-    let status;
-    let message;
-    let color;
-
-    const cost = costPerGram.toFixed(2);
-
-    if (costPerGram < referenceMin) {
-
-        status = 'الزيادة على الجرام منخفضة';
-
-        message =
-            `بتدفع ${cost} ريال زيادة على كل جرام قبل الضريبة. ` +
-            'هذي أقل من النطاق اللي نقارن عليه. ' +
-            'تأكد من تفاصيل القطعة وقارنها بالعروض الثانية.';
-
-        color = '#496B4D';
-
-    } else if (costPerGram <= referenceMax) {
-
-        status = 'التكلفة ضمن النطاق المرجعي';
-
-        message =
-            `بتدفع ${cost} ريال زيادة على كل جرام قبل الضريبة، ` +
-            'وهذا ضمن النطاق اللي نقارن عليه، ' +
-            'من 15 إلى 20 ريال للجرام.';
-
-        color = '#496B4D';
-
-    } else if (costPerGram <= highThreshold) {
-
-        status = 'فيه مجال للتفاوض';
-
-        message =
-            `بتدفع ${cost} ريال زيادة على كل جرام قبل الضريبة. ` +
-            'التكلفة أعلى من النطاق اللي نقارن عليه. ' +
-            'جرّب تفاوض البائع، يمكن توفّر على نفسك مبلغ.';
-
-        color = '#96702F';
-
-    } else {
-
-        status = 'الزيادة على الجرام مرتفعة';
-
-        message =
-            `بتدفع ${cost} ريال زيادة على كل جرام قبل الضريبة. ` +
-            'إذا القطعة بسيطة، لا تستعجل بالشراء. ' +
-            'جرّب تفاوض البائع أو شوف سعرها في محل ثاني.';
-
-        color = '#AD503B';
-
-    }
-
-    const statusElement =
-        document.getElementById('evaluationStatus');
-
-    statusElement.textContent = status;
-    statusElement.style.color = color;
-
-    document.getElementById('evaluationMessage')
-        .textContent = message;
-
-    // تحريك مؤشر التقييم
-
-    const markerPosition = Math.min(
-        Math.max(costPerGram / 80 * 100, 0),
-        100
-    );
-
-    document.getElementById('evaluationMarker')
-        .style.right = markerPosition + '%';
-
-}
-
-// تحديث توزيع السعر
+// تحديث الرسم البياني
 
 function updateBreakdown(
     goldValue,
@@ -246,76 +194,11 @@ function updateBreakdown(
 
 }
 
-// حاسبة التفاوض
-
-function updateNegotiation() {
-
-    if (!currentCalculation) {
-        return;
-    }
-
-    const targetCost = Number(targetSlider.value);
-
-    const goldValue = currentCalculation.goldValue;
-    const weight = currentCalculation.weight;
-    const finalPrice = currentCalculation.finalPrice;
-
-    const suggestedPrice =
-        (goldValue + targetCost * weight) * (1 + taxRate);
-
-    const difference = finalPrice - suggestedPrice;
-
-    document.getElementById('targetCostLabel')
-        .textContent = targetCost + ' ر.س';
-
-    document.getElementById('suggestedPrice')
-        .textContent = formatPrice(suggestedPrice);
-
-    const savingElement =
-        document.getElementById('potentialSaving');
-
-    const savingLabel =
-        document.getElementById('savingLabel');
-
-    if (difference > 0.005) {
-
-        savingLabel.textContent = 'كم ممكن توفّر؟';
-
-        savingElement.textContent =
-            formatPrice(difference);
-
-        savingElement.style.color = '#496B4D';
-
-    } else if (difference < -0.005) {
-
-        savingLabel.textContent = 'كم بتدفع زيادة؟';
-
-        savingElement.textContent =
-            formatPrice(Math.abs(difference));
-
-        savingElement.style.color = '#AD503B';
-
-    } else {
-
-        savingLabel.textContent = 'الفرق عن عرض البائع';
-
-        savingElement.textContent = 'ما فيه فرق';
-
-        savingElement.style.color = '#756B5D';
-
-    }
-
-}
-
-// تحديث الحسبة عند تحريك المؤشر
-
-targetSlider.addEventListener('input', updateNegotiation);
-
 // إخفاء النتائج القديمة عند تغيير المدخلات
 
 form.addEventListener('input', function() {
 
-    document.getElementById('results').hidden = true;
+    results.hidden = true;
 
     currentCalculation = null;
 
@@ -331,10 +214,13 @@ form.addEventListener('submit', function(event) {
 
     clearError();
 
-    if (goldPrice24 === null) {
+    results.hidden = true;
+    currentCalculation = null;
+
+    if (goldPrice24 === null || isFetching) {
 
         showError(
-            'أسعار الذهب مو متاحة حاليًا، جرّب تحدّث الصفحة.'
+            'أسعار الذهب مو متاحة حاليًا، جرّب بعد تحديث الأسعار.'
         );
 
         return;
@@ -363,18 +249,19 @@ form.addEventListener('submit', function(event) {
         !Number.isFinite(weight) ||
         weight <= 0 ||
         !Number.isFinite(totalPrice) ||
-        totalPrice <= 0
+        totalPrice <= 0 ||
+        !['yes', 'no'].includes(taxIncluded)
     ) {
 
         showError(
-            'تأكد من الوزن والسعر اللي دخلته.'
+            'تأكد من العيار والوزن والسعر اللي دخلته.'
         );
 
         return;
 
     }
 
-    // حساب قيمة الذهب
+    // حساب قيمة الذهب حسب سعر السوق
 
     const goldValue = getGoldPrice(karat) * weight;
 
@@ -402,26 +289,48 @@ form.addEventListener('submit', function(event) {
 
     }
 
-    // حساب المصنعية وربح المحل
+    // حساب المبلغ المتبقي بعد خصم الذهب والضريبة
 
-    const makingCost = priceBeforeTax - goldValue;
+    let makingCost = priceBeforeTax - goldValue;
+
+    // التحقق من صحة النتائج
+
+    if (
+        !Number.isFinite(goldValue) ||
+        !Number.isFinite(makingCost) ||
+        !Number.isFinite(finalPrice)
+    ) {
+
+        showError('تأكد من الأرقام اللي دخلتها.');
+
+        return;
+
+    }
+
+    // معالجة فروقات التقريب البسيطة
+
+    if (makingCost < 0 && makingCost > -0.005) {
+
+        makingCost = 0;
+
+    }
+
+    // معالجة السعر الأقل من القيمة المرجعية
 
     if (makingCost < 0) {
 
-        document.getElementById('results').hidden = true;
-
-        currentCalculation = null;
-
         showError(
-            'السعر اللي دخلته أقل من قيمة الذهب المرجعية قبل الضريبة. ' +
-            'تأكد من العيار والوزن والسعر، وهل السعر شامل الضريبة أو لا.'
+            'حسب سعر الذهب اليوم، قيمة الذهب في القطعة ' +
+            formatPrice(goldValue) +
+            '، والسعر اللي دخلته بعد استبعاد الضريبة أقل منها. ' +
+            'تأكد من الوزن والعيار وهل السعر شامل الضريبة أو لا.'
         );
 
         return;
 
     }
 
-    // حساب التكلفة الإضافية لكل جرام
+    // حساب المصنعية وربح المحل لكل جرام
 
     const costPerGram = makingCost / weight;
 
@@ -429,6 +338,7 @@ form.addEventListener('submit', function(event) {
 
     currentCalculation = {
 
+        goldPrice24: goldPrice24,
         karat: karat,
         weight: weight,
         goldValue: goldValue,
@@ -439,27 +349,37 @@ form.addEventListener('submit', function(event) {
 
     };
 
-    // عرض النتائج
+    // عرض تفاصيل القطعة
 
     document.getElementById('pieceDetails').textContent =
         'عيار ' + karat + ' | وزن ' + weight + ' جرام';
 
+    // عرض قيمة الذهب
+
     document.getElementById('goldValue').textContent =
         formatPrice(goldValue);
+
+    // عرض المصنعية وربح المحل
 
     document.getElementById('makingCost').textContent =
         formatPrice(makingCost);
 
+    // عرض الضريبة
+
     document.getElementById('taxValue').textContent =
         formatPrice(taxValue);
+
+    // عرض التكلفة الإضافية لكل جرام
 
     document.getElementById('costPerGram').textContent =
         formatPrice(costPerGram);
 
+    // عرض السعر النهائي
+
     document.getElementById('finalPrice').textContent =
         formatPrice(finalPrice);
 
-    // توزيع السعر
+    // تحديث توزيع السعر
 
     updateBreakdown(
         goldValue,
@@ -468,50 +388,21 @@ form.addEventListener('submit', function(event) {
         finalPrice
     );
 
-    // تقييم العرض
-
-    evaluateOffer(costPerGram);
-
-    // إعداد حاسبة التفاوض
-
-    const sliderMax = Math.max(
-        100,
-        Math.ceil(costPerGram / 10) * 10
-    );
-
-    targetSlider.max = sliderMax;
-
-    document.getElementById('sliderMaxLabel')
-        .textContent = sliderMax + ' ريال';
-
-    targetSlider.value = Math.min(
-        referenceMax,
-        Math.floor(costPerGram)
-    );
-
-    updateNegotiation();
-
     // إظهار النتائج
 
-    document.getElementById('results').hidden = false;
+    results.hidden = false;
 
-    document.getElementById('results').scrollIntoView({
+    results.scrollIntoView({
         behavior: 'smooth',
         block: 'start'
     });
 
 });
 
-// تحديث الأسعار عند فتح الموقع
+// جلب الأسعار عند فتح الموقع
 
 fetchGoldPrices();
-// تحديث أسعار الذهب تلقائيًا كل 5 دقائق
 
-setInterval(function () {
+// تحديث الأسعار تلقائيًا كل خمس دقائق
 
-    // عدم إخفاء نتيجة الحسبة أثناء قراءتها
-    if (currentCalculation === null) {
-        fetchGoldPrices();
-    }
-
-}, 5 * 60 * 1000);
+setInterval(fetchGoldPrices, 5 * 60 * 1000);
