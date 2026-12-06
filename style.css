@@ -697,3 +697,24 @@ input[type="range"] {
 #negotiationBox {
     display: none;
 }
+/* إخفاء تقييم العرض وحاسبة التفاوض */
+
+#offerEvaluation,
+#negotiationBox {
+    display: none !important;
+}
+/* إخفاء التكلفة الإضافية لكل جرام */
+.result-item.highlight-item {
+    display: none;
+}
+
+/* ترتيب النتائج الثلاث */
+.results-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+}
