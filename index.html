@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مِثقال | قبل تشتري ذهب، اعرف قيمته</title>
+
+    <meta name="description"
+          content="احسب قيمة الذهب والمصنعية والضريبة قبل تشتري.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="page-shell">
+
+        <header class="hero">
+            <div class="hero-badge">مِثقال</div>
+
+            <h1>قبل تشتري ذهب، اعرف قيمته.</h1>
+
+            <p class="hero-text">
+                كم قيمة الذهب؟ وكم المصنعية؟ وكم الضريبة؟
+                احسبها قبل تدفع.
+            </p>
+        </header>
+
+        <main class="container">
+
+            <!-- أسعار الذهب -->
+
+            <section class="card market-prices">
+
+                <div class="section-head">
+
+                    <div>
+                        <span class="section-label">أسعار السوق المرجعية</span>
+                        <h2>بكم الذهب اليوم؟</h2>
+                    </div>
+
+                    <p class="section-note">
+                        سعر الجرام بالريال السعودي
+                    </p>
+
+                </div>
+
+                <div class="prices-grid">
+
+                    <div class="price-card">
+                        <span class="price-label">عيار 24</span>
+                        <strong id="price24">—</strong>
+                    </div>
+
+                    <div class="price-card">
+                        <span class="price-label">عيار 22</span>
+                        <strong id="price22">—</strong>
+                    </div>
+
+                    <div class="price-card">
+                        <span class="price-label">عيار 21</span>
+                        <strong id="price21">—</strong>
+                    </div>
+
+                    <div class="price-card">
+                        <span class="price-label">عيار 18</span>
+                        <strong id="price18">—</strong>
+                    </div>
+
+                </div>
+
+                <small id="lastUpdate"
+                       class="update-text"
+                       role="status">
+
+                    لحظات، نحدّث لك أسعار الذهب...
+
+                </small>
+
+            </section>
+
+            <!-- الحاسبة -->
+
+            <section class="card calculator-card">
+
+                <div class="section-head">
+
+                    <div>
+                        <span class="section-label">حاسبة مِثقال</span>
+                        <h2>بكم قال لك البائع؟</h2>
+                    </div>
+
+                    <p class="section-note">
+                        خذ تفاصيل القطعة من البائع وخلّ الحسبة علينا.
+                    </p>
+
+                </div>
+
+                <form id="goldForm" class="calculator-form">
+
+                    <div class="field-group">
+
+                        <label for="karat">
+                            وش عيار الذهب؟
+                        </label>
+
+                        <select id="karat" required>
+                            <option value="18">عيار 18</option>
+                            <option value="21" selected>عيار 21</option>
+                            <option value="22">عيار 22</option>
+                            <option value="24">عيار 24</option>
+                        </select>
+
+                    </div>
+
+                    <div class="field-group">
+
+                        <label for="weight">
+                            كم وزن القطعة بالجرام؟
+                        </label>
+
+                        <input
+                            type="number"
+                            id="weight"
+                            min="0.01"
+                            step="0.01"
+                            inputmode="decimal"
+                            placeholder="مثلاً: 15"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="field-group">
+
+                        <label for="totalPrice">
+                            كم طلب منك البائع؟
+                        </label>
+
+                        <input
+                            type="number"
+                            id="totalPrice"
+                            min="0.01"
+                            step="0.01"
+                            inputmode="decimal"
+                            placeholder="مثلاً: 8000 ريال"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="field-group">
+
+                        <label for="taxIncluded">
+                            السعر شامل الضريبة؟
+                        </label>
+
+                        <select id="taxIncluded">
+
+                            <option value="yes">
+                                إيه، شامل الضريبة
+                            </option>
+
+                            <option value="no">
+                                لا، بدون الضريبة
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button type="submit"
+                            class="primary-btn"
+                            disabled>
+
+                        احسب لي
+
+                    </button>
+
+                    <p id="formError"
+                       class="form-error"
+                       role="alert"
+                       hidden>
+                    </p>
+
+                </form>
+
+            </section>
+
+            <!-- نتائج الحسبة -->
+
+            <section id="results"
+                     class="card results-card"
+                     hidden>
+
+                <div class="results-top">
+
+                    <div>
+                        <span class="section-label">حسبناها لك</span>
+                        <h2>هذي تفاصيل سعر القطعة</h2>
+                        <p id="pieceDetails" class="section-note"></p>
+                    </div>
+
+                    <div class="result-total-box">
+
+                        <span>المبلغ كامل مع الضريبة</span>
+
+                        <strong id="finalPrice"></strong>
+
+                    </div>
+
+                </div>
+
+                <!-- توزيع السعر -->
+
+                <div class="price-breakdown">
+
+                    <h3>فلوسك وين تروح؟</h3>
+
+                    <div class="breakdown-bar" aria-hidden="true">
+
+                        <div id="goldBar"></div>
+                        <div id="makingBar"></div>
+                        <div id="taxBar"></div>
+
+                    </div>
+
+                    <div class="breakdown-legend">
+
+                        <span>
+                            <i class="dot gold-dot"></i>
+                            قيمة الذهب
+                        </span>
+
+                        <span>
+                            <i class="dot making-dot"></i>
+                            المصنعية وربح المحل
+                        </span>
+
+                        <span>
+                            <i class="dot tax-dot"></i>
+                            الضريبة
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="results-grid">
+
+                    <div class="result-item">
+
+                        <div class="result-item-label">
+                            قيمة الذهب نفسه
+                        </div>
+
+                        <div class="result-item-value"
+                             id="goldValue"></div>
+
+                    </div>
+
+                    <div class="result-item">
+
+                        <div class="result-item-label">
+                            المصنعية وربح المحل (تقريبًا)
+                        </div>
+
+                        <div class="result-item-value"
+                             id="makingCost"></div>
+
+                    </div>
+
+                    <div class="result-item">
+
+                        <div class="result-item-label">
+                            الضريبة
+                        </div>
+
+                        <div class="result-item-value"
+                             id="taxValue"></div>
+
+                    </div>
+
+                    <div class="result-item highlight-item">
+
+                        <div class="result-item-label">
+                            كم تدفع زيادة على كل جرام؟
+                        </div>
+
+                        <div class="result-item-value"
+                             id="costPerGram"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- تقييم العرض -->
+
+                <div id="offerEvaluation"
+                     class="offer-evaluation">
+
+                    <span class="section-label">مؤشر مِثقال</span>
+
+                    <h3>طيب، كيف السعر؟</h3>
+
+                    <span id="evaluationStatus"></span>
+
+                    <p id="evaluationMessage"></p>
+
+                    <div class="evaluation-track">
+                        <div id="evaluationMarker"></div>
+                    </div>
+
+                    <div class="evaluation-labels">
+                        <span>0</span>
+                        <span>15</span>
+                        <span>20</span>
+                        <span>40</span>
+                        <span>80+</span>
+                    </div>
+
+                    <div class="evaluation-caption">
+                        الزيادة على سعر كل جرام بالريال، قبل الضريبة
+                    </div>
+
+                    <div class="reference-note">
+                        النطاق اللي نقارن عليه مبدئيًا:
+                        من 15 إلى 20 ريال للجرام.
+                    </div>
+
+                </div>
+
+                <!-- حاسبة التفاوض -->
+
+                <div id="negotiationBox"
+                     class="negotiation-box">
+
+                    <span class="section-label">قبل تدفع</span>
+
+                    <h3>خلّنا نحسب كم ممكن توفّر</h3>
+
+                    <p>
+                        جرّب تغيّر التكلفة الإضافية للجرام،
+                        وشوف كم بيطلع عليك السعر لو اتفقت مع البائع عليها.
+                    </p>
+
+                    <div class="slider-header">
+
+                        <label for="targetCost">
+                            كم ودّك تدفع زيادة على الجرام؟
+                        </label>
+
+                        <strong id="targetCostLabel">
+                            20 ر.س
+                        </strong>
+
+                    </div>
+
+                    <input
+                        type="range"
+                        id="targetCost"
+                        min="0"
+                        max="100"
+                        step="1"
+                        value="20"
+                    >
+
+                    <div class="slider-labels">
+
+                        <span>0 ريال</span>
+
+                        <span id="sliderMaxLabel">
+                            100 ريال
+                        </span>
+
+                    </div>
+
+                    <div class="negotiation-grid">
+
+                        <div>
+
+                            <span>كم بيطلع عليك مع الضريبة؟</span>
+
+                            <strong id="suggestedPrice"></strong>
+
+                        </div>
+
+                        <div>
+
+                            <span id="savingLabel">كم ممكن توفّر؟</span>
+
+                            <strong id="potentialSaving"></strong>
+
+                        </div>
+
+                    </div>
+
+                    <small>
+                        هذي حسبة تساعدك وقت التفاوض،
+                        والسعر النهائي يعتمد على اتفاقك مع البائع.
+                    </small>
+
+                </div>
+
+                <div class="results-footnote">
+
+                    حسبة مِثقال تقريبية، والنطاق اللي نقارن عليه
+                    مو تسعيرة رسمية للسوق.
+                    المصنعية تختلف من قطعة لقطعة ومن محل لمحل،
+                    والحسبة مخصصة للمشغولات الذهبية الخاضعة للضريبة
+                    واللي ما فيها أحجار.
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+
+            <strong>مِثقال</strong>
+
+            <p>عشان تعرف قيمة اللي تشتريه.</p>
+
+            <small>© 2026 مِثقال</small>
+
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

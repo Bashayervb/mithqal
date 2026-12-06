@@ -1,0 +1,699 @@
+
+/* خطوط ثمانية */
+
+@font-face {
+    font-family: 'Thmanyah';
+    src: url('fonts/thmanyahserifdisplay-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Thmanyah';
+    src: url('fonts/thmanyahserifdisplay-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Thmanyah';
+    src: url('fonts/thmanyahserifdisplay-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Thmanyah';
+    src: url('fonts/thmanyahserifdisplay-Black.otf') format('opentype');
+    font-weight: 900;
+    font-display: swap;
+}
+
+/* الهوية البصرية */
+
+:root {
+    --bg: #F6F1E8;
+    --card: #FFFDF8;
+    --text: #302C24;
+    --muted: #756B5D;
+    --gold: #AC925B;
+    --gold-dark: #846A37;
+    --gold-soft: #E6DCC7;
+    --border: #DDD1BA;
+    --green: #496B4D;
+    --orange: #96702F;
+    --red: #AD503B;
+    --shadow: 0 10px 30px rgba(48, 44, 36, 0.04);
+}
+
+/* إعدادات عامة */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Thmanyah', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.8;
+}
+
+.page-shell {
+    min-height: 100vh;
+}
+
+.container {
+    width: min(1000px, calc(100% - 32px));
+    margin: 0 auto 40px;
+}
+
+h1, h2, h3 {
+    line-height: 1.4;
+}
+
+input, select, button {
+    font-family: inherit;
+}
+
+button, select, input[type="range"] {
+    cursor: pointer;
+}
+
+/* رأس الموقع */
+
+.hero {
+    width: min(1000px, calc(100% - 32px));
+    margin: 28px auto 20px;
+    padding: 38px 24px;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+}
+
+.hero-badge {
+    display: inline-block;
+    color: var(--gold-dark);
+    font-size: 29px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 900;
+}
+
+.hero-text {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+/* البطاقات */
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.section-label {
+    display: inline-block;
+    font-size: 14px;
+    color: var(--gold-dark);
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.section-head h2,
+.results-top h2 {
+    margin: 0;
+    font-size: clamp(25px, 4vw, 35px);
+    font-weight: 700;
+}
+
+.section-note {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* أسعار الذهب */
+
+.prices-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.price-card {
+    padding: 20px 12px;
+    text-align: center;
+    background: var(--bg);
+    border: 1px solid var(--gold-soft);
+    border-radius: 14px;
+}
+
+.price-label {
+    display: block;
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.price-card strong {
+    display: block;
+    font-size: clamp(18px, 3vw, 28px);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.update-text {
+    display: block;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* الحاسبة */
+
+.calculator-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.field-group label {
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+input[type="number"],
+select {
+    width: 100%;
+    min-height: 55px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--text);
+    padding: 12px 16px;
+    font-size: 17px;
+}
+
+input::placeholder {
+    color: #968A77;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.primary-btn {
+    grid-column: 1 / -1;
+    min-height: 58px;
+    border: none;
+    border-radius: 12px;
+    background: var(--text);
+    color: var(--card);
+    font-size: 20px;
+    font-weight: 700;
+    transition: background 0.2s ease;
+}
+
+.primary-btn:hover {
+    background: #514637;
+}
+
+.primary-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.form-error {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--red);
+    font-size: 14px;
+}
+
+/* النتائج */
+
+.results-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.result-total-box {
+    min-width: 250px;
+    padding: 18px 22px;
+    border-radius: 16px;
+    background: var(--text);
+    color: var(--card);
+}
+
+.result-total-box span {
+    display: block;
+    font-size: 13px;
+    color: #E6DCC7;
+}
+
+.result-total-box strong {
+    display: block;
+    font-size: 32px;
+    font-weight: 900;
+}
+
+/* توزيع السعر */
+
+.price-breakdown {
+    margin: 24px 0;
+}
+
+.price-breakdown h3 {
+    margin: 0 0 12px;
+    font-size: 18px;
+}
+
+.breakdown-bar {
+    width: 100%;
+    height: 16px;
+    display: flex;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--gold-soft);
+}
+
+#goldBar {
+    background: #AC925B;
+}
+
+#makingBar {
+    background: #D8C9A7;
+}
+
+#taxBar {
+    background: #8E948E;
+}
+
+.breakdown-bar div {
+    width: 0;
+    transition: width 0.4s ease;
+}
+
+.breakdown-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.breakdown-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.gold-dot {
+    background: #AC925B;
+}
+
+.making-dot {
+    background: #D8C9A7;
+}
+
+.tax-dot {
+    background: #8E948E;
+}
+
+/* تفاصيل المبالغ */
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.result-item {
+    padding: 18px;
+    border: 1px solid var(--gold-soft);
+    border-radius: 14px;
+    background: var(--card);
+}
+
+.highlight-item {
+    background: #F2EBDD;
+    border-color: #CBB98F;
+}
+
+.result-item-label {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.result-item-value {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* تقييم العرض */
+
+.offer-evaluation {
+    margin-top: 26px;
+    border-top: 1px solid var(--border);
+    padding: 24px 0 8px;
+}
+
+.offer-evaluation h3,
+.negotiation-box h3 {
+    margin: 0 0 12px;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+#evaluationStatus {
+    display: inline-block;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+#evaluationMessage {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 8px 0 20px;
+}
+
+/* مؤشر التكلفة */
+
+.evaluation-track {
+    position: relative;
+    height: 12px;
+    margin: 30px 5px 12px;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        to left,
+        #77977B 0% 18.75%,
+        #A7B795 18.75% 25%,
+        #D3AB60 25% 50%,
+        #BA7A6C 50% 100%
+    );
+}
+
+#evaluationMarker {
+    position: absolute;
+    top: -7px;
+    right: 0;
+    width: 5px;
+    height: 26px;
+    background: var(--text);
+    border: 1px solid white;
+    border-radius: 4px;
+    transform: translateX(50%);
+    transition: right 0.4s ease;
+}
+
+.evaluation-labels {
+    position: relative;
+    height: 25px;
+    margin: 0 5px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.evaluation-labels span {
+    position: absolute;
+    transform: translateX(50%);
+}
+
+.evaluation-labels span:nth-child(1) {
+    right: 0;
+}
+
+.evaluation-labels span:nth-child(2) {
+    right: 18.75%;
+}
+
+.evaluation-labels span:nth-child(3) {
+    right: 25%;
+}
+
+.evaluation-labels span:nth-child(4) {
+    right: 50%;
+}
+
+.evaluation-labels span:nth-child(5) {
+    right: 100%;
+}
+
+.evaluation-caption {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.reference-note {
+    padding: 12px 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* حاسبة التفاوض */
+
+.negotiation-box {
+    margin-top: 22px;
+    padding: 24px;
+    border-radius: 18px;
+    background: #F1ECDF;
+    border: 1px solid var(--gold-soft);
+}
+
+.negotiation-box p {
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.slider-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.slider-header label {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+#targetCostLabel {
+    font-size: 22px;
+    color: var(--text);
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--gold-dark);
+    margin: 0;
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+    margin: 6px 0 20px;
+}
+
+.negotiation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0 14px;
+}
+
+.negotiation-grid > div {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.negotiation-grid span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.negotiation-grid strong {
+    display: block;
+    margin-top: 8px;
+    font-size: clamp(21px, 3vw, 30px);
+    font-weight: 900;
+}
+
+#potentialSaving {
+    color: var(--green);
+}
+
+.negotiation-box small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* الملاحظات */
+
+.results-footnote {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 24px;
+    line-height: 1.9;
+}
+
+/* نهاية الصفحة */
+
+.site-footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 8px 20px 32px;
+}
+
+.site-footer strong {
+    font-size: 26px;
+    color: var(--text);
+}
+
+.site-footer p {
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.site-footer small {
+    font-size: 12px;
+}
+
+/* الجوال */
+
+@media (max-width: 640px) {
+
+    .container,
+    .hero {
+        width: calc(100% - 24px);
+    }
+
+    .hero {
+        padding: 28px 18px;
+        margin-top: 12px;
+        border-radius: 18px;
+    }
+
+    .hero-text {
+        font-size: 15px;
+    }
+
+    .card {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .prices-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .calculator-form {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .result-total-box {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .results-grid {
+        gap: 10px;
+    }
+
+    .result-item {
+        padding: 12px;
+    }
+
+    .result-item-label {
+        font-size: 13px;
+    }
+
+    .result-item-value {
+        font-size: 21px;
+    }
+
+    .negotiation-box {
+        padding: 16px;
+    }
+
+    .negotiation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .offer-evaluation h3,
+    .negotiation-box h3 {
+        font-size: 23px;
+    }
+
+    .breakdown-legend {
+        gap: 8px 12px;
+        font-size: 12px;
+    }
+
+}
+/* إخفاء حاسبة التفاوض */
+#negotiationBox {
+    display: none;
+}
